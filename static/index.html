@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Питомник морских свинок | СвиноВайб</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        secondary: '#D2691E',
+                        accent: '#FFF8F0',
+                        dark: '#1F1610'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --background-color: #FAF7F5;
+        }
+        body { background-color: var(--background-color); font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="text-[#2B1E16] antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-primary">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-stone-900">СвиноВайб</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+                <a href="#catalog" class="hover:text-primary transition">Каталог</a>
+                <!-- <a href="#calculator" class="hover:text-primary transition">Калькулятор содержания</a> -->
+                <!-- <a href="/docs" target="_blank" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-800 transition">Панель управления (API)</a> -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="py-16 sm:py-24 text-center px-4">
+        <div class="max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold mb-6">
+                Семейный домашний питомник
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-stone-900 leading-tight">
+                Породистые морские свинки с любовью и заботой
+            </h1>
+            <p class="mt-6 text-lg text-stone-600 leading-relaxed">
+                Выбирайте питомца онлайн. Нажмите на карточку, чтобы мгновенно открыть чат в Telegram с заводчиком с уже прикрепленной анкетой малыша.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#catalog" class="px-8 py-4 bg-primary text-white rounded-2xl font-semibold shadow-lg shadow-amber-900/20 hover:bg-stone-800 transition">
+                    Смотреть малышей в наличии
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Актуальный ассортимент</h2>
+                <p class="text-sm text-stone-500 mt-1">Данные подгружаются в реальном времени из нашей базы</p>
+            </div>
+            <!-- Filters -->
+            <div class="flex gap-2 bg-stone-200/60 p-1.5 rounded-2xl text-xs font-medium" id="filter-bar">
+                <button class="filter-btn active px-4 py-2 rounded-xl bg-white shadow-sm" data-filter="all">Все</button>
+                <button class="filter-btn px-4 py-2 rounded-xl text-stone-600 hover:text-black" data-filter="Гладкошерстная">Гладкошерстные</button>
+                <button class="filter-btn px-4 py-2 rounded-xl text-stone-600 hover:text-black" data-filter="Розеточная">Розеточные</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Cards Grid -->
+        <div id="pigs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards injected via JavaScript -->
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-sm text-stone-500">
+        <p>© 2025 Питомник «СвиноВайб». Практический проект для колледжа.</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
